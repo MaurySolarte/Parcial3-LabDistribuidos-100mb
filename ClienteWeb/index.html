@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotify</title>
+  <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+  <script src="cliente_receptor_fragmentos.js" defer></script>
+  <script src="animaciones.js" defer></script>
+  <script src="funciones.js" defer></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="animaciones.css">
+  <link rel="stylesheet" href="top-bar.css">
+  <link rel="stylesheet" href="reproductor.css">
+</head>
+
+<body>
+  <div class="modal-nickname" id="modal-nickname">
+    <div class="modal-contenido">
+      <div>
+        <span class="modal-etiqueta">Antes de continuar</span>
+        <h2>Ingresa tu nickname</h2>
+        <p>Este nombre se usará en las notificaciones y reacciones del sistema.</p>
+      </div>
+      <input type="text" id="nicknameModalInput" placeholder="Ej: usuario123">
+      <button id="btnConfirmarNickname">Continuar</button>
+    </div>
+  </div>
+
+  <div class="top-bar">
+    <div class="usuario-grupo">
+      <label for="nickname">Nickname del usuario:</label>
+      <input type="text" id="nickname" placeholder="Ej: usuario123">
+      <span class="estado-conexion" id="estado-conexion">Desconectado</span>
+    </div>
+
+    <div class="botones_conexion">
+      <button id="btnConectar">Conectar</button>
+      <button id="btnDesconectar" disabled>Desconectar</button>
+    </div>
+  </div>
+
+  <main class="grid tablero-principal">
+    <section class="card panel-catalogo">
+      <div class="panel-cabecera">
+        <span class="panel-subtitulo">Catálogo</span>
+        <h3>Tipos de audio</h3>
+      </div>
+      <div class="chip-list" id="lista-tipos"></div>
+      <div class="lista-datos" id="lista-audios"></div>
+    </section>
+
+    <section class="card panel-detalle">
+      <div class="player-area">
+        <div class="song-info">
+          <div class="song-title" id="song-title">Selecciona un audio</div>
+          <div class="song-artist" id="song-artist">Los metadatos aparecerán aquí</div>
+        </div>
+        <audio id="audio-reproductor" controls preload="none"></audio>
+        <div class="controles-reproductor">
+          <button class="play-btn" id="play-btn" type="button">
+            <i class="fa-solid fa-play" id="play-icon"></i>
+          </button>
+          <span class="estado-reproduccion" id="estado-reproduccion">Detenido</span>
+        </div>
+      </div>
+      <div class="detalle-audio" id="detalle-audio">
+        <span class="empty-state">Selecciona un audio para ver sus metadatos</span>
+      </div>
+    </section>
+
+    <section class="card panel-actividad">
+      <div class="panel-cabecera">
+        <span class="panel-subtitulo">Tiempo real</span>
+        <h3>Actividad del canal</h3>
+      </div>
+      <div class="actividad-grilla">
+        <div class="actividad-bloque">
+          <h4>Quienes pausaron</h4>
+          <div class="actividad-lista" id="actividad-oyentes">
+            <span class="empty-state">Sin actividad aún</span>
+          </div>
+        </div>
+        <div class="actividad-bloque">
+          <h4>Comienzos y reanudaciones</h4>
+          <div class="actividad-lista" id="actividad-estados">
+            <span class="empty-state">Sin actividad aún</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card panel-reacciones oculto" id="panel-reacciones">
+      <div id="reacciones">
+        <button type="button" data-reaccion="👍">👍</button>
+        <button type="button" data-reaccion="❤️">❤️</button>
+        <button type="button" data-reaccion="😂">😂</button>
+        <button type="button" data-reaccion="🔥">🔥</button>
+        <button type="button" data-reaccion="😮">😮</button>
+      </div>
+
+      <div id="chat">
+        <h3>Reacciones recibidas</h3>
+        <div id="mensajes">
+          <span class="empty-state">Sin reacciones aún</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>
